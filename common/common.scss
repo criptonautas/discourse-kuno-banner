@@ -160,6 +160,10 @@
   @media (width < 360px) {
     flex-direction: column;
 
+    // Stretch, not the row's flex-start: in a column that sizes the body to
+    // its one-line title, which ran the text off the screen.
+    align-items: stretch;
+
     &__image {
       flex-basis: auto;
       min-height: 0;
