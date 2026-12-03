@@ -35,7 +35,7 @@ class KunoBannerCustomHome extends Component {
 
   <template>
     {{#if this.show}}
-      <KunoBanner />
+      <div class="kuno-banner-home"><KunoBanner /></div>
     {{/if}}
   </template>
 }

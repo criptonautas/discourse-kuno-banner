@@ -181,3 +181,9 @@
     }
   }
 }
+
+// /custom: the hero above has no bottom margin, so the gap is the banner's. On the
+// banner, not the wrapper, so dismissing it leaves no empty space.
+.kuno-banner-home .kuno-banner {
+  margin-top: var(--space-6);
+}
