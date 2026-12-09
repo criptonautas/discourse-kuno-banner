@@ -25,7 +25,9 @@ the community supports. Built for the
 - **Topics:** discourse-ai's gist as description when the viewer can see gists, the
   excerpt otherwise, emoji drawn as in topic lists. No topic image: the category's
   background, then its logo, then the site's opengraph image. Built from the topic
-  list, so everyone sees it.
+  list, so everyone sees it. A topic that carries a Monero campaign (set by
+  discourse-kuno-nautas) also shows the XMR raised and, with a goal, the goal,
+  percentage and a progress bar.
 - **Supported Kunos:** image, title and description taken from Discourse's onebox of the
   Kuno page, for signed-in members. Opens in a new tab.
   Only `https://` URLs are kept.
@@ -52,8 +54,9 @@ The banner text lives in the component's translations (`kuno_banner.supporting`)
 
 - **Kuno previews need a session.** Discourse's `/onebox` endpoint requires login, so
   signed-out visitors see a supported Kuno's URL only.
-- **No live Kuno data.** Kuno publishes no API or feed: fundraising progress never
-  shows.
+- **No live data for external Kunos.** Kuno publishes no API or feed: a supported
+  Kuno's fundraising progress never shows. Only community topics with a campaign
+  draw a bar.
 - **Private topics stay private.** Topics are read from the tag and category lists as the viewer,
   so visitors who can't see a topic don't get it in their rotation, and their day's
   pick can differ.

@@ -26,7 +26,9 @@ etiqueta o categoría elegidas) o una recaudación externa de Monero en
 - **Temas:** el gist de discourse-ai como descripción cuando el visitante puede ver
   gists, si no el extracto, con los emojis dibujados como en la lista de temas. Sin imagen del tema: el fondo de la
   categoría, luego su logo, luego la imagen opengraph del sitio. Armado desde la lista de
-  temas, así que lo ve todo el mundo.
+  temas, así que lo ve todo el mundo. Un tema con una campaña de Monero (la pone
+  discourse-kuno-nautas) muestra además los XMR recaudados y, si tiene meta, la meta, el
+  porcentaje y una barra de progreso.
 - **Kunos apoyados:** imagen, título y descripción tomados del onebox de Discourse de la
   página del Kuno, para miembros con sesión. Abre en otra
   pestaña. Solo se aceptan URLs `https://`.
@@ -53,8 +55,9 @@ El texto del aviso está en las traducciones del componente (`kuno_banner.suppor
 
 - **Las vistas previas de Kuno necesitan sesión.** El endpoint `/onebox` de Discourse
   exige iniciar sesión, así que los visitantes sin sesión solo ven la URL del Kuno.
-- **Sin datos en vivo de Kuno.** Kuno no publica API ni feed: el progreso de la
-  recaudación nunca se muestra.
+- **Sin datos en vivo de los Kunos externos.** Kuno no publica API ni feed: el progreso
+  de la recaudación de un Kuno apoyado nunca se muestra. Solo los temas de la comunidad
+  con campaña dibujan una barra.
 - **Los temas privados siguen privados.** Los temas se leen de las listas de etiqueta y categoría como
   el visitante, así que quien no puede ver un tema no lo recibe en su rotación, y su
   elemento del día puede ser otro.
