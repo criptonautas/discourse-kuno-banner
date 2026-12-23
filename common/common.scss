@@ -110,7 +110,10 @@
     height: 0.4rem;
     overflow: hidden;
     border-radius: 999px;
-    background: var(--tertiary-low);
+
+    // Neutral midway between the card and the fill: --tertiary-low all but vanishes
+    // on the card in both schemes.
+    background: light-dark(var(--primary-500), var(--primary-300));
   }
 
   &__fill {
