@@ -143,9 +143,9 @@ export default class KunoBanner extends Component {
         key: url,
         url,
         external: true,
-        // Signed out there is no preview: the URL stands in for the description.
-        excerpt: url,
         ...preview,
+        // Without a preview (signed out, page unreadable) or a description, the URL.
+        excerpt: preview?.excerpt || url,
         label: preview?.title || url,
       };
     });

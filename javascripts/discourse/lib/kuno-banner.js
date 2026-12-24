@@ -44,10 +44,15 @@ export function topicIdFromUrl(url) {
   return id ? Number(id) : null;
 }
 
-// The parts of a Discourse onebox the banner draws in its own layout.
+// The parts of a Discourse onebox the banner draws in its own layout. When the server
+// can't read the page it still answers 200, with an error box that has no body, only a
+// message ending in a :cry: image: null, no preview.
 export function parseOnebox(html) {
   const doc = new DOMParser().parseFromString(html, "text/html");
-  const body = doc.querySelector(".onebox-body") || doc.body;
+  const body = doc.querySelector(".onebox-body");
+  if (!body) {
+    return null;
+  }
   const text = (selector) =>
     body.querySelector(selector)?.textContent.trim() || null;
   return {

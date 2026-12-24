@@ -170,24 +170,23 @@ acceptance("Kuno Banner", function (needs) {
 });
 
 acceptance("Kuno Banner | signed in", function (needs) {
+  let onebox;
+
   needs.user();
 
   needs.pretender((server, helper) => {
     server.get("/u/system/card.json", () => helper.response(404, {}));
     server.get("/tag/kuno.json", () => helper.response(404, {}));
-    server.get("/onebox", () => [
-      200,
-      { "Content-Type": "text/html" },
-      `<aside class="onebox"><header class="source"><img class="site-icon" src="/icon.png"></header>
-       <article class="onebox-body"><img src="/kuno.png"><h3><a href="#">A very long Kuno fundraiser title</a></h3>
-       <p>Kuno description</p></article></aside>`,
-    ]);
+    server.get("/onebox", () => [200, { "Content-Type": "text/html" }, onebox]);
   });
 
   let original;
 
   needs.hooks.beforeEach(function () {
     localStorage.clear();
+    onebox = `<aside class="onebox"><header class="source"><img class="site-icon" src="/icon.png"></header>
+       <article class="onebox-body"><img src="/kuno.png"><h3><a href="#">A very long Kuno fundraiser title</a></h3>
+       <p>Kuno description</p></article></aside>`;
     original = settings.supported_kunos;
     settings.supported_kunos = KUNO;
   });
@@ -208,5 +207,16 @@ acceptance("Kuno Banner | signed in", function (needs) {
       .hasAttribute("aria-label", "A very long Kuno fundraiser title");
     assert.dom(".kuno-banner__excerpt").hasText("Kuno description");
     assert.dom(".kuno-banner aside").doesNotExist("no server HTML on the page");
+  });
+
+  test("falls back to the URL when the onebox is an error box", async function (assert) {
+    onebox = `<aside class="onebox preview-error"><a href="${KUNO}">${KUNO}</a>
+       <article class="onebox-warning-message">Sorry, no preview.
+       <img src="/images/emoji/noto/cry.png" class="emoji" alt="cry"></article></aside>`;
+
+    await visit("/");
+
+    assert.dom(".kuno-banner__image").doesNotExist("not the message's emoji");
+    assert.dom(".kuno-banner__excerpt").hasText(KUNO);
   });
 });

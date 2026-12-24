@@ -23,9 +23,10 @@ spec/          ← core features system spec
   Horizon's topic cards, so the banner takes their width. If it moves after a core
   update, check that outlet in `components/discovery/layout.gjs`.
 - **`/onebox`** for supported Kunos: `requires_login` and one preview per user at a
-  time, so signed-out visitors (and a 404/429) get the URL only. Its HTML is parsed
-  with an inert `DOMParser` for the image, `h3` and first `p`; nothing from it is
-  rendered as HTML.
+  time, so signed-out visitors (and a 404/429) get the URL only. So does a page the
+  server can't read: `/onebox` then answers 200 with an error box (`.preview-error`, no
+  `.onebox-body`) that carries a :cry: image. Its HTML is parsed with an inert
+  `DOMParser` for the image, `h3` and first `p`; nothing from it is rendered as HTML.
 - **`htmlSafe`** only where core does the same with the same fields: a topic's
   `fancy_title` (through core's `fancyTitle`) and `excerpt` (through `emojiUnescape`),
   both escaped by the server. Everything else, the gist included, renders escaped.
